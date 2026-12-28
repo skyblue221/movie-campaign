@@ -2,15 +2,15 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>배리어프리 영화 캠페인 | 종로장애인복지관 × 씨네큐브</title>
-<meta name="theme-color" content="#2A1F14">
+<meta name="theme-color" content="#E4572E">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 :root{
-  --dark:#2A1F14;--darker:#1A1208;--cream:#F5F0E8;--warm:#FAF6EE;
-  --amber:#C8860A;--gold:#E8B84B;--mid:#8B7355;--light-border:#E0D8CC;
+  --dark:#33261A;--darker:#1A1208;--cream:#FFF3D6;--warm:#FFF6E9;
+  --amber:#E4572E;--gold:#F5A623;--mid:#8B7355;--light-border:#EFDFC8;
   --green:#27AE60;--red:#C0392B;
 }
 html,body{min-height:100%;background:var(--warm);}
@@ -19,8 +19,8 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--dark);overscroll-behavior
 
 /* 가로 태블릿·PC: 폰 카드 비율로 중앙 고정 */
 @media (min-width:640px) and (orientation:landscape){
-  body{background:var(--darker);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px;}
-  .app{width:100%;max-width:430px;min-height:0;height:min(800px,94vh);border-radius:22px;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.4);margin:0;display:flex;flex-direction:column;}
+  body{background:#F2E3C6;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px;}
+  .app{width:100%;max-width:430px;min-height:0;height:min(800px,94vh);border-radius:22px;overflow:hidden;box-shadow:0 10px 40px rgba(160,90,40,.25);margin:0;display:flex;flex-direction:column;}
   .screen{min-height:0;flex:1;overflow-y:auto;}
 }
 /* 세로 태블릿: 화면 전체를 채우고 내용을 확대 (JS fitScreen이 zoom 계산) */
@@ -37,8 +37,8 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--dark);overscroll-behavior
 
 /* ── FILM STRIP ── */
 .film{display:flex;height:22px;overflow:hidden;flex-shrink:0;}
-.film.dark{background:#3D2B1F;}
-.film-hole{width:14px;height:9px;border-radius:2px;margin:6px 4px;flex-shrink:0;background:var(--warm);}
+.film.dark{background:var(--amber);}
+.film-hole{width:14px;height:9px;border-radius:2px;margin:6px 4px;flex-shrink:0;background:var(--cream);}
 .film.flip{transform:rotate(180deg);}
 
 /* ── BTN ── */
@@ -47,29 +47,34 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--dark);overscroll-behavior
 .btn-primary:active{opacity:.85;transform:scale(.98);}
 .btn-ghost{background:transparent;color:var(--mid);border:1px solid var(--light-border);font-size:13px;padding:12px;}
 .btn-ghost:active{background:#F0E8DC;}
+.btn-kid{background:var(--gold);color:#fff;}
+.btn-kid:active{opacity:.85;transform:scale(.98);}
+.cd-kid-hint{display:none;align-items:center;gap:6px;background:rgba(255,255,255,.94);color:var(--amber);border-radius:20px;padding:6px 14px;font-size:12.5px;font-weight:700;margin-top:11px;}
+.cd-kid-hint.show{display:inline-flex;}
+.kid-hint{font-size:12px;color:var(--amber);font-weight:700;}
 
 /* ── INTRO ── */
-#screen-intro{background:var(--dark);}
+#screen-intro{background:var(--warm);}
 .intro-body{flex:1;padding:36px 28px 28px;display:flex;flex-direction:column;gap:24px;}
-.intro-org{font-size:11px;color:#5A4A38;letter-spacing:.14em;text-transform:uppercase;}
-.intro-eyebrow{font-size:12px;color:var(--gold);letter-spacing:.1em;}
-.intro-title{font-family:'Noto Serif KR',serif;font-size:28px;line-height:1.55;color:var(--cream);font-weight:700;word-break:keep-all;}
-.intro-title em{font-style:normal;color:var(--gold);}
+.intro-org{font-size:11px;color:var(--mid);letter-spacing:.14em;text-transform:uppercase;}
+.intro-eyebrow{font-size:12px;color:var(--amber);letter-spacing:.1em;font-weight:700;}
+.intro-title{font-family:'Noto Serif KR',serif;font-size:28px;line-height:1.55;color:var(--dark);font-weight:700;word-break:keep-all;}
+.intro-title em{font-style:normal;color:var(--amber);}
 .intro-divider{width:32px;height:2px;background:var(--amber);}
-.intro-desc{font-size:14px;line-height:1.85;color:#8A7659;word-break:keep-all;}
+.intro-desc{font-size:14px;line-height:1.85;color:#7A6A55;word-break:keep-all;}
 .intro-steps{display:flex;flex-direction:column;gap:11px;}
 .step-row{display:flex;align-items:center;gap:12px;}
-.step-num{width:24px;height:24px;border-radius:50%;background:rgba(232,184,75,.15);border:1px solid rgba(232,184,75,.4);color:var(--gold);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.step-txt{font-size:13.5px;color:#B8A886;}
+.step-num{width:24px;height:24px;border-radius:50%;background:rgba(228,87,46,.1);border:1px solid rgba(228,87,46,.35);color:var(--amber);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-txt{font-size:13.5px;color:#6B5A45;}
 .intro-btns{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:14px;}
 
 /* ── CARDS ── */
 #screen-cards{background:var(--warm);}
-.cd-head{background:var(--darker);padding:20px 24px 18px;text-align:center;}
-.cd-round{font-size:11px;color:#8A7659;letter-spacing:.15em;font-weight:700;}
-.cd-cat-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(232,184,75,.15);border:1px solid rgba(232,184,75,.35);border-radius:20px;padding:7px 16px;font-size:14.5px;color:var(--gold);font-weight:700;margin-top:9px;}
-.cd-title{font-family:'Noto Serif KR',serif;font-size:19px;color:var(--cream);font-weight:700;margin-top:11px;word-break:keep-all;}
-.cd-sub{font-size:12px;color:#8A7659;margin-top:5px;}
+.cd-head{background:var(--amber);padding:20px 24px 18px;text-align:center;}
+.cd-round{font-size:11px;color:rgba(255,255,255,.75);letter-spacing:.15em;font-weight:700;}
+.cd-cat-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:7px 16px;font-size:14.5px;color:#fff;font-weight:700;margin-top:9px;}
+.cd-title{font-family:'Noto Serif KR',serif;font-size:19px;color:#fff;font-weight:700;margin-top:11px;word-break:keep-all;}
+.cd-sub{font-size:12px;color:rgba(255,255,255,.8);margin-top:5px;}
 .cd-body{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;}
 .cd-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:340px;}
 .flip-card{aspect-ratio:3/4;perspective:800px;cursor:pointer;border:none;background:none;padding:0;font-family:inherit;}
@@ -77,23 +82,23 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--dark);overscroll-behavior
 .flip-card.flipped .flip-inner{transform:rotateY(180deg);}
 .flip-card.dimmed{opacity:.25;pointer-events:none;transition:opacity .4s;}
 .flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
-.flip-front{background:var(--dark);border:2px solid #4A3626;box-shadow:0 3px 14px rgba(0,0,0,.18);}
+.flip-front{background:var(--amber);border:2px solid #C74A24;box-shadow:0 3px 14px rgba(228,87,46,.25);}
 .flip-front .f-strip{position:absolute;top:8px;left:8px;right:8px;height:10px;display:flex;gap:4px;justify-content:center;}
-.flip-front .f-strip i{width:8px;height:6px;border-radius:1.5px;background:rgba(245,240,232,.25);}
+.flip-front .f-strip i{width:8px;height:6px;border-radius:1.5px;background:rgba(255,255,255,.45);}
 .flip-front .f-strip.bt{top:auto;bottom:8px;}
-.flip-front .f-q{font-family:'Noto Serif KR',serif;font-size:34px;color:var(--gold);font-weight:700;}
-.flip-front .f-lbl{font-size:10px;color:#7A6248;letter-spacing:.1em;}
+.flip-front .f-q{font-family:'Noto Serif KR',serif;font-size:34px;color:#FFF3D6;font-weight:700;}
+.flip-front .f-lbl{font-size:10px;color:rgba(255,255,255,.7);letter-spacing:.1em;}
 .flip-back{background:white;border:2px solid var(--gold);transform:rotateY(180deg);}
 .flip-back .b-emoji{font-size:34px;}
 .flip-back .b-lbl{font-size:12px;color:var(--amber);font-weight:700;}
 
 /* ── QUIZ ── */
 #screen-quiz{background:var(--warm);}
-.quiz-header{background:var(--darker);padding:15px 24px;}
+.quiz-header{background:var(--amber);padding:15px 24px;}
 .progress-row{display:flex;align-items:center;gap:12px;}
-.progress-label{font-size:11px;color:#8A7659;letter-spacing:.1em;white-space:nowrap;}
-.progress-track{flex:1;height:3px;background:#3E2E1E;border-radius:2px;overflow:hidden;}
-.progress-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s ease;}
+.progress-label{font-size:11px;color:rgba(255,255,255,.85);letter-spacing:.1em;white-space:nowrap;font-weight:700;}
+.progress-track{flex:1;height:3px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden;}
+.progress-fill{height:100%;background:#fff;border-radius:2px;transition:width .4s ease;}
 .quiz-body{flex:1;padding:26px 24px;display:flex;flex-direction:column;gap:16px;}
 .type-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(200,134,10,.1);border:1px solid rgba(200,134,10,.3);border-radius:20px;padding:5px 13px;align-self:flex-start;}
 .type-badge span{font-size:11px;color:var(--amber);font-weight:700;letter-spacing:.06em;}
@@ -129,17 +134,30 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--dark);overscroll-behavior
 .feedback.show{display:block;animation:fadeUp .25s ease;}
 .quiz-footer{padding:0 24px 26px;}
 
+/* ── EVAL (한 마디 평가) ── */
+#screen-eval{background:var(--warm);}
+.ev-head{background:var(--amber);padding:24px;text-align:center;}
+.ev-head .ev-eyebrow{font-size:11px;color:#FFE9B0;letter-spacing:.15em;font-weight:700;}
+.ev-head h2{font-family:'Noto Serif KR',serif;font-size:19px;color:#fff;font-weight:700;margin-top:8px;line-height:1.5;word-break:keep-all;}
+.ev-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px 24px;}
+.ev-btn{background:white;border:2px solid var(--light-border);border-radius:14px;padding:20px 18px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:14px;transition:all .15s;width:100%;text-align:left;}
+.ev-btn:active{border-color:var(--amber);background:#FFF3EC;transform:scale(.98);}
+.ev-emoji{font-size:30px;flex-shrink:0;}
+.ev-txt{font-size:16px;font-weight:700;color:var(--dark);}
+.ev-sub{font-size:12px;color:var(--mid);margin-top:3px;font-weight:400;}
+.ev-skip{padding:0 24px 30px;}
+
 /* ── CARD ── */
 #screen-card{background:var(--warm);}
-.card-top{background:var(--darker);padding:26px 24px 20px;text-align:center;}
-.card-top .eyebrow{font-size:11px;color:var(--gold);letter-spacing:.15em;margin-bottom:8px;}
-.card-top h2{font-family:'Noto Serif KR',serif;font-size:18px;color:var(--cream);line-height:1.55;word-break:keep-all;}
+.card-top{background:var(--amber);padding:26px 24px 20px;text-align:center;}
+.card-top .eyebrow{font-size:11px;color:#FFE9B0;letter-spacing:.15em;margin-bottom:8px;font-weight:700;}
+.card-top h2{font-family:'Noto Serif KR',serif;font-size:18px;color:#fff;line-height:1.55;word-break:keep-all;}
 .score-row{display:flex;gap:12px;padding:18px 24px 0;}
 .score-box{flex:1;background:white;border:1px solid var(--light-border);border-radius:8px;padding:13px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06);}
 .score-num{font-family:'Noto Serif KR',serif;font-size:25px;color:var(--amber);font-weight:700;}
 .score-lbl{font-size:10px;color:var(--mid);margin-top:4px;}
-.participation-card{margin:16px 24px 0;background:white;border:1.5px solid #D4C4A8;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);}
-.pc-strip{height:16px;background:#D4C4A8;display:flex;justify-content:center;gap:6px;padding:5px 0;}
+.participation-card{margin:16px 24px 0;background:white;border:1.5px solid #F0C982;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);}
+.pc-strip{height:16px;background:var(--gold);display:flex;justify-content:center;gap:6px;padding:5px 0;}
 .pc-strip i{width:10px;height:6px;border-radius:1.5px;background:white;}
 .card-inner{padding:18px 20px;display:flex;flex-direction:column;gap:13px;}
 .card-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(200,134,10,.1);border:1px solid rgba(200,134,10,.3);border-radius:20px;padding:5px 12px;font-size:11px;color:var(--amber);font-weight:600;align-self:flex-start;}
@@ -150,7 +168,7 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--dark);overscroll-behavior
 .card-footer-row{display:flex;justify-content:space-between;align-items:flex-end;padding-top:11px;border-top:1px solid #EDE5D8;}
 .card-org{font-size:10px;color:var(--mid);line-height:1.6;}
 .card-qr-area{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
-.card-qr{width:78px;height:78px;border:1.5px solid #C8A068;border-radius:6px;background:white;padding:3px;display:flex;align-items:center;justify-content:center;}
+.card-qr{width:78px;height:78px;border:1.5px solid var(--gold);border-radius:6px;background:white;padding:3px;display:flex;align-items:center;justify-content:center;}
 .card-qr img{width:100%;height:100%;display:block;}
 .card-hint{font-size:9.5px;color:var(--mid);}
 .card-date{font-size:9px;color:var(--mid);}
@@ -159,9 +177,9 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--dark);overscroll-behavior
 
 /* ── ADMIN ── */
 #screen-admin{background:var(--warm);}
-.admin-header{background:#3D2B1F;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;}
-.admin-header h2{font-family:'Noto Serif KR',serif;font-size:18px;color:var(--cream);}
-.admin-close{background:none;border:none;color:#B09878;font-size:22px;cursor:pointer;}
+.admin-header{background:var(--amber);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;}
+.admin-header h2{font-family:'Noto Serif KR',serif;font-size:18px;color:#fff;}
+.admin-close{background:none;border:none;color:rgba(255,255,255,.85);font-size:22px;cursor:pointer;}
 .admin-body{padding:22px;display:flex;flex-direction:column;gap:20px;flex:1;}
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .stat-card{background:white;border-radius:8px;padding:14px 10px;border:1px solid #E8E0D4;text-align:center;}
@@ -197,7 +215,7 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--dark);overscroll-behavior
   <div class="intro-body">
     <div class="intro-org">종로장애인복지관 × 씨네큐브</div>
     <div>
-      <div class="intro-eyebrow">배리어프리 영화 캠페인 2026</div>
+      <div class="intro-eyebrow">배리어프리 영화 캠페인 2027</div>
       <h1 class="intro-title" style="margin-top:10px;">카드를 뒤집으면<br><em>함께 보는 영화</em>가<br>시작됩니다</h1>
       <div class="intro-divider" style="margin-top:16px;"></div>
       <p class="intro-desc" style="margin-top:14px;">뒤집힌 카드 중 한 장을 골라 퀴즈에 도전해보세요.<br>영화 퀴즈 하나, 함께 사는 이야기 하나. 금방 끝나요!</p>
@@ -209,6 +227,7 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--dark);overscroll-behavior
     </div>
     <div class="intro-btns">
       <button class="btn btn-primary" onclick="startGame()">퀴즈 시작하기</button>
+      <button class="btn btn-kid" onclick="startKidGame()">🧒 어린이 퀴즈 (유치원·초등 친구들!)</button>
       <button class="btn btn-ghost" onclick="showAdminModal()">담당자 입장</button>
     </div>
   </div>
@@ -227,6 +246,7 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--dark);overscroll-behavior
     <div class="cd-cat-badge" id="cd-cat-badge">🎬 영화 퀴즈</div>
     <div class="cd-title">마음에 드는 카드를 골라주세요</div>
     <div class="cd-sub">카드마다 다른 문제가 숨어 있어요</div>
+    <div class="cd-kid-hint" id="cd-kid-hint">📖 어른이 문제를 읽어주세요</div>
   </div>
   <div class="cd-body">
     <div class="cd-grid" id="cd-grid"></div>
@@ -244,6 +264,22 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--dark);overscroll-behavior
   <div class="quiz-body" id="quiz-body"></div>
   <div class="quiz-footer">
     <button class="btn btn-primary" id="next-btn" style="display:none" onclick="nextRound()">다음 문제</button>
+  </div>
+</div>
+
+<!-- ══ EVAL ══ -->
+<div id="screen-eval" class="screen">
+  <div class="ev-head">
+    <div class="ev-eyebrow">마지막 한 가지!</div>
+    <h2>오늘 퀴즈로 배리어프리 영화와<br>얼마나 가까워졌나요?</h2>
+  </div>
+  <div class="ev-body">
+    <button class="ev-btn" onclick="finishGame('new')"><span class="ev-emoji">😲</span><span><span class="ev-txt">처음 알게 됐어요</span><div class="ev-sub">배리어프리 영화, 오늘 처음 만났어요</div></span></button>
+    <button class="ev-btn" onclick="finishGame('more')"><span class="ev-emoji">🙂</span><span><span class="ev-txt">더 잘 알게 됐어요</span><div class="ev-sub">알고는 있었는데 오늘 더 깊이 알았어요</div></span></button>
+    <button class="ev-btn" onclick="finishGame('knew')"><span class="ev-emoji">😎</span><span><span class="ev-txt">이미 잘 알고 있었어요</span><div class="ev-sub">역시 배리어프리 전문가!</div></span></button>
+  </div>
+  <div class="ev-skip">
+    <button class="btn btn-ghost" onclick="finishGame('')">건너뛰기</button>
   </div>
 </div>
 
@@ -288,9 +324,10 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--dark);overscroll-behavior
     <button class="admin-close" onclick="goHome()">✕</button>
   </div>
   <div class="admin-body">
-    <div class="stat-grid">
+    <div class="stat-grid" style="grid-template-columns:1fr 1fr 1fr;">
       <div class="stat-card"><div class="stat-num" id="st-total">0</div><div class="stat-lbl">참여자 수</div></div>
       <div class="stat-card"><div class="stat-num" id="st-avg">-</div><div class="stat-lbl">평균 정답률</div></div>
+      <div class="stat-card"><div class="stat-num" id="st-learn">-</div><div class="stat-lbl">새로/더 알게 됨</div></div>
     </div>
     <div id="sheet-status" style="display:none;">
       <div class="section-title">구글시트 연동</div>
@@ -346,22 +383,43 @@ const CATS={
 const GROUPS={
   movie:{label:'🎬 영화 퀴즈',title:'배리어프리 영화에 대한 문제예요'},
   life:{label:'🤝 함께 사는 이야기',title:'일상 속 장애이해에 대한 문제예요'},
+  kmovie:{label:'🎬 영화 이야기',title:'영화에 대한 쉬운 문제예요'},
+  klife:{label:'🤝 함께 사는 이야기',title:'친구와 함께 사는 이야기예요'},
 };
+/* 어린이 모드 카테고리 */
+CATS.kbf={name:'영화 이야기',emoji:'🎬',group:'kmovie'};
+CATS.ket={name:'함께 사는 이야기',emoji:'🤝',group:'klife'};
 
-/* ══════════ 소리 퀴즈 (준비되면 사용) ══════════
-   SOUND_ENABLED=true로 바꾸고 SOUND_Q에 문항을 채우면
-   영화 퀴즈(라운드1)에 소리 문제가 섞여 나옵니다.
-   audio: mp3 파일 경로 (index.html과 같은 폴더면 파일명만)   */
-const SOUND_ENABLED=false;
+/* ══════════ 소리 퀴즈 ══════════
+   clips 폴더의 mp3가 감지되면 자동으로 영화 퀴즈(라운드1)에 섞여 나옵니다.
+   clips 폴더가 없으면(예: GitHub 배포본) 소리 퀴즈는 조용히 빠집니다. */
 const SOUND_Q=[
- /* 예시:
- {cat:'sd',type:'mc',audio:'clips/clip01.mp3',
-  q:'이 화면해설은 어떤 영화의 장면일까요?',
-  opts:['기생충','나는 보리','CODA','인터스텔라'],ans:0,
-  fb:'정답은 기생충!'},
- */
+{id:'SD-01',cat:'sd',type:'mc',audio:'clips/parasite.mp3',q:'🔊 재생을 눌러 화면해설을 듣고, 어떤 영화인지 맞혀보세요!',opts:['기생충','극한직업','신과함께','건축학개론'],ans:0,fb:'정답은 기생충! 화면해설 한 줄 한 줄이 장면의 긴장감까지 전해주죠. 귀로 보는 영화, 느껴지셨나요?'},
+{id:'SD-02',cat:'sd',type:'mc',audio:'clips/titanic.mp3',q:'🔊 재생을 눌러 화면해설을 듣고, 어떤 영화인지 맞혀보세요!',opts:['타이타닉','어벤져스','신과함께','리틀포레스트'],ans:0,fb:'정답은 타이타닉! 명장면은 소리로 들어도 가슴이 뛰네요. 화면해설은 그 감동을 모두에게 전해줍니다.'},
+{id:'SD-03',cat:'sd',type:'mc',audio:'clips/homealone.mp3',q:'🔊 재생을 눌러 화면해설을 듣고, 어떤 영화인지 맞혀보세요!',opts:['나 홀로 집에','극한직업','알라딘','말아톤'],ans:0,fb:'정답은 나 홀로 집에! 케빈의 장난기까지 목소리로 그려지죠? 눈을 감아도 웃음이 나는 게 좋은 화면해설이에요.'},
+{id:'SD-04',cat:'sd',type:'mc',audio:'clips/extreme.mp3',q:'🔊 재생을 눌러 화면해설을 듣고, 어떤 영화인지 맞혀보세요!',opts:['극한직업','기생충','건축학개론','타이타닉'],ans:0,fb:'정답은 극한직업! 코미디의 타이밍까지 살리는 화면해설, 정말 정교한 작업이랍니다.'},
+{id:'SD-05',cat:'sd',type:'mc',audio:'clips/littleforest.mp3',q:'🔊 재생을 눌러 화면해설을 듣고, 어떤 영화인지 맞혀보세요!',opts:['리틀 포레스트','말아톤','나 홀로 집에','기생충'],ans:0,fb:'정답은 리틀 포레스트! 요리하는 소리, 계절의 풍경까지. 잔잔한 영화일수록 화면해설의 묘사가 빛나요.'},
+{id:'SD-06',cat:'sd',type:'mc',audio:'clips/marathon.mp3',q:'🔊 재생을 눌러 화면해설을 듣고, 어떤 영화인지 맞혀보세요!',opts:['말아톤','극한직업','타이타닉','신과함께'],ans:0,fb:'정답은 말아톤! 초원이의 달리기를 함께 응원하게 되죠. 소리만으로도 이야기는 충분히 전해집니다.'},
+{id:'SD-07',cat:'sd',type:'mc',audio:'clips/gods.mp3',q:'🔊 재생을 눌러 화면해설을 듣고, 어떤 영화인지 맞혀보세요!',opts:['신과 함께','어벤져스','기생충','알라딘'],ans:0,fb:'정답은 신과 함께! 웅장한 장면도 화면해설이 놓치지 않고 전해줘요.'},
+{id:'SD-08',cat:'sd',type:'mc',audio:'clips/architecture.mp3',q:'🔊 재생을 눌러 화면해설을 듣고, 어떤 영화인지 맞혀보세요!',opts:['건축학개론','리틀 포레스트','타이타닉','나 홀로 집에'],ans:0,fb:'정답은 건축학개론! 첫사랑의 설렘도 목소리로 전해지죠. 화면해설은 감정이 아니라 장면을 전하는데, 감정은 저절로 따라와요.'},
+{id:'SD-09',cat:'sd',type:'mc',audio:'clips/aladdin.mp3',q:'🔊 이 목소리 연기(더빙), 어떤 영화일까요?',opts:['알라딘','겨울왕국','라이온 킹','인어공주'],ans:0,fb:'정답은 알라딘! 성우들의 목소리 연기도 소리로 영화를 전하는 예술이에요. 화면해설 성우들의 목소리에도 이런 정성이 담겨 있답니다.'},
 ];
-if(SOUND_ENABLED) CATS.sd={name:'소리 퀴즈',emoji:'🔊',group:'movie'};
+
+/* 클립 파일이 실제로 있는지 확인 후 소리 퀴즈 활성화 */
+let soundReady=false;
+(function detectSound(){
+  const test=new Audio(SOUND_Q[0].audio);
+  test.addEventListener('canplaythrough',()=>{
+    if(soundReady)return;
+    soundReady=true;
+    CATS.sd={name:'소리 퀴즈',emoji:'🔊',group:'movie'};
+    SOUND_Q.forEach(q=>ALL_Q.push(q));
+    CATS.ksd={name:'소리 퀴즈',emoji:'🔊',group:'kmovie'};
+    KID_SOUND_Q.forEach(q=>KID_Q.push(q));
+  },{once:true});
+  test.addEventListener('error',()=>{/* clips 없음 → 소리 퀴즈 비활성 */},{once:true});
+  test.load();
+})();
 
 /* ══════════ 퀴즈 문항 (총 60문항, 검토표 문서와 번호 동일) ══════════
    type: 'ox'(O/X) | 'mc'(4지선다) | 'cmp'(더 좋은 화면해설 고르기)
@@ -381,6 +439,13 @@ const ALL_Q=[
 {id:'BF-10',cat:'bf',type:'ox',q:'배리어프리 버전 한 편을 만들려면 작가, 성우 등 여러 사람의 작업이 필요하다.',ans:0,fb:'맞아요! 화면해설 작가, 전문 성우, 자막 작가, 모니터 요원까지. 한 편의 배리어프리 영화에는 많은 사람의 손길이 담겨 있어요.'},
 {id:'BF-11',cat:'bf',type:'ox',q:'배리어프리 상영은 우리나라에만 있는 문화다.',ans:1,fb:'해외에서도 오픈 캡션 상영, 오디오 디스크립션 상영 등 다양한 이름으로 널리 이루어지고 있어요. 함께 보는 문화는 세계 공통이에요.'},
 {id:'BF-12',cat:'bf',type:'mc',q:'배리어프리 영화가 더 많아지려면 무엇이 가장 필요할까요?',opts:['비싼 티켓 가격','더 많은 관심과 제도적 지원','더 긴 상영 시간','팝콘 할인'],ans:1,fb:'관객의 관심, 극장의 참여, 제도적 지원이 모이면 배리어프리 상영은 특별한 날의 행사가 아니라 일상이 될 수 있어요. 오늘 참여가 그 시작이에요!'},
+{id:'BF-13',cat:'bf',type:'mc',q:'배리어프리 영화 로고에는 귀와 눈 모양이 함께 그려진 경우가 많아요. 그 이유는?',opts:['보고 듣는 감각을 모두 지원한다는 뜻','영화관이 시끄러워서','관객을 감시한다는 의미','단순한 장식'],ans:0,fb:'귀로 듣는 화면해설, 눈으로 읽는 자막. 두 가지 길로 영화를 전한다는 약속이 담긴 그림이에요.'},
+{id:'BF-14',cat:'bf',type:'mc',q:'배리어프리 영화가 더 많아지면 우리 사회는 어떻게 될까요?',opts:['영화 상영 시간이 길어진다','소외 없이 모두가 문화를 즐기게 된다','영화 값이 비싸진다','달라지는 것이 없다'],ans:1,fb:'함께 즐기는 사람이 늘어날수록 극장도, 우리 동네도 더 풍성해져요. 문화를 나누는 즐거움은 나눌수록 커지니까요.'},
+{id:'BF-15',cat:'bf',type:'ox',q:'배리어프리 영화는 씨네큐브 같은 영화관에서만 볼 수 있다.',ans:1,fb:'TV의 화면해설방송, OTT의 자막·음성해설 기능처럼 집에서도 만날 수 있어요. 물론 같은 극장에서 함께 웃는 즐거움은 특별하지만요!'},
+{id:'BF-16',cat:'bf',type:'mc',q:"다음 중 배리어프리 영화가 도움을 줄 수 있는 사람이 '아닌' 경우는?",opts:['눈병이 나서 화면이 흐릿하게 보이는 사람','작은 소리가 잘 들리지 않는 어르신','한국어를 배우고 있는 외국인','영화를 전혀 보고 싶지 않은 사람'],ans:3,fb:'배리어프리는 장애 유무를 넘어 어르신, 외국인, 잠시 불편해진 사람까지 모두에게 유용해요. 영화가 싫은 사람만 빼고요!'},
+{id:'BF-17',cat:'bf',type:'mc',q:'배리어프리 영화의 화면해설과 같은 원리로 만들어진 OTT 기능은?',opts:["'음성 설명(오디오 해설)' 기능",'광고 건너뛰기','화질 조절','자동 결제'],ans:0,fb:"넷플릭스 등의 '음성 설명'은 장면을 목소리로 전하는 접근성 기능이에요. 배리어프리 영화의 화면해설과 같은 원리죠. 익숙한 기능에서 시작하면 배리어프리도 멀지 않아요."},
+{id:'BF-18',cat:'bf',type:'mc',q:'집에서 OTT로도 볼 수 있는데, 극장 배리어프리 상영이 여전히 소중한 이유는?',opts:['팝콘이 맛있어서','다양한 사람이 같은 공간에서 함께 웃고 우는 경험 때문에','화면이 커서만','특별한 이유는 없다'],ans:1,fb:'혼자 보는 편리함과 함께 보는 감동은 달라요. 옆자리의 웃음소리, 함께 흐르는 눈물. 그 경험을 누구나 누릴 수 있게 하는 것이 극장 배리어프리 상영이에요.'},
+{id:'BF-19',cat:'bf',type:'mc',q:'오늘 배리어프리 캠페인을 함께하는 이 극장의 이름은?',opts:['씨네큐브','시네마천국','씨네필하우스','큐브시네마'],ans:0,fb:'광화문 씨네큐브! 배리어프리 상영을 꾸준히 함께해온 고마운 극장이에요. 오늘 영화도 편안하게 즐겨주세요.'},
 
 /* ── 🎧 화면해설·자막 (AD-01 ~ AD-12) ── */
 {id:'AD-01',cat:'ad',type:'mc',q:'화면해설 성우는 주로 무엇을 설명할까요?',opts:['배우의 실제 나이','대사 사이사이 화면 속 행동·표정·장면 변화','감독의 연출 의도','제작비와 흥행 성적'],ans:1,fb:"대사가 없는 순간에 '주인공이 창가에 서서 빗속을 바라본다'처럼 장면을 음성으로 전해요. 귀로 영화를 보는 방법이에요."},
@@ -395,6 +460,12 @@ const ALL_Q=[
 {id:'AD-10',cat:'ad',type:'mc',q:'배리어프리 자막에서 말하는 사람의 이름을 함께 표시하는 이유는?',opts:['글자 수를 늘리려고','화면 밖 목소리나 여러 인물의 대사를 구분하기 위해','배우를 홍보하려고','자막 규정 때문에'],ans:1,fb:'화면에 없는 사람이 말하거나 여러 명이 대화할 때, 누구의 대사인지 알 수 있도록 이름을 함께 적어요. 작은 표시 하나가 이야기를 놓치지 않게 해줘요.'},
 {id:'AD-11',cat:'ad',type:'ox',q:'화면해설 대본은 침묵 구간의 길이에 맞춰 초 단위로 쓴다.',ans:0,fb:'맞아요! 3초의 틈에는 3초 분량만. 시간을 재가며 쓰고 고치기를 반복하는 섬세한 작업이에요.'},
 {id:'AD-12',cat:'ad',type:'mc',q:'화면해설을 들으며 영화를 보는 방법으로 맞는 것은?',opts:['별도의 상영관에서만 가능하다','수신기나 이어폰으로 해설을 들으며 같은 상영관에서 함께 본다','집에서만 가능하다','자막과 함께 볼 수 없다'],ans:1,fb:'폐쇄형 상영은 수신기로 해설을 들어서, 같은 상영관에서 모두가 함께 영화를 즐길 수 있어요. 개방형 상영은 해설이 스피커로 나와 다 같이 듣고요.'},
+{id:'AD-13',cat:'ad',type:'ox',q:'화면해설은 영화의 결말(스포일러)을 미리 알려준다.',ans:1,fb:'화면해설은 지금 화면에 보이는 것만 전해요. 결말은 관객이 직접 만나야 하니까요. 스포일러 걱정은 넣어두셔도 됩니다!'},
+{id:'AD-14',cat:'ad',type:'mc',q:'배리어프리 영화의 화면해설은 주로 누가 녹음할까요?',opts:['지나가던 행인','영화관 매표소 직원','전문 성우나 배우, 감독','컴퓨터 기계음으로만'],ans:2,fb:'전문 성우가 녹음하는 경우가 많고, 그 작품의 배우나 감독이 직접 참여하기도 해요. 목소리에도 정성이 담겨 있어요.'},
+{id:'AD-15',cat:'ad',type:'mc',q:"시각장애인 관객이 영화 속 '주인공의 표정'을 알 수 있는 방법은?",opts:['알 수 있는 방법이 전혀 없다',"화면해설이 '슬픈 표정으로 고개를 떨군다'처럼 묘사해준다",'영화관 의자의 진동으로 알 수 있다','옆 사람에게 계속 물어본다'],ans:1,fb:'화면해설이 표정과 몸짓을 말로 그려줘요. 잘 만든 해설 한 줄이면 주인공의 마음까지 전해진답니다.'},
+{id:'AD-16',cat:'ad',type:'mc',q:'배리어프리 자막에서 음악 정보는 어떻게 표시할까요?',opts:["'(음악 나옴)'이라고만 쓴다","'♪ 신나는 댄스 음악'처럼 분위기를 구체적으로 쓴다",'작곡가의 생년월일을 쓴다','음악이 좋은지 나쁜지 평가를 쓴다'],ans:1,fb:'음표 기호와 함께 어떤 분위기의 음악인지 구체적으로 적어요. 음악이 만드는 설렘과 긴장까지 글로 전해지도록요.'},
+{id:'AD-17',cat:'ad',type:'ox',q:'배리어프리 자막은 외국어 영화에만 들어간다.',ans:1,fb:'한국 영화에도 들어가요! 청각장애인 관객에게는 우리말 대사도 자막으로 전해져야 하니까요. 그래서 한글자막이라고도 불러요.'},
+{id:'AD-18',cat:'ad',type:'ox',q:"OTT의 '폐쇄자막(CC)'처럼 소리 정보까지 표시하는 자막은 배리어프리 자막과 같은 원리다.",ans:0,fb:"맞아요! 청각 정보를 글로 옮긴다는 점에서 같은 원리예요. 청각장애인 관객을 위해 시작된 기능이 지금은 많은 사람에게 익숙해졌죠. 이렇게 접근성은 조용히 우리 곁에 자리 잡고 있어요."},
 
 /* ── 🤝 함께하는 에티켓 (ET-01 ~ ET-12) ── */
 {id:'ET-01',cat:'et',type:'ox',q:'일하는 중인 안내견을 만나면 귀엽다고 쓰다듬어도 된다.',ans:1,fb:'안내견은 지금 일하는 중이에요. 쓰다듬거나 먹을 것을 주면 집중이 흐트러질 수 있어요. 만지고 싶다면 반드시 파트너(이용자)에게 먼저 물어봐 주세요.'},
@@ -409,6 +480,7 @@ const ALL_Q=[
 {id:'ET-10',cat:'et',type:'ox',q:'수어통역사가 함께 있어도, 말할 때 시선은 당사자를 향하는 것이 좋다.',ans:0,fb:'맞아요! 대화의 주인공은 당사자예요. 통역사가 아니라 당사자의 눈을 보며 이야기하면 훨씬 자연스러운 대화가 됩니다.'},
 {id:'ET-11',cat:'et',type:'mc',q:'발달장애인과 대화할 때 좋은 태도는?',opts:['보호자에게만 말한다','아이 대하듯 말한다','쉬운 말로, 본인에게 직접 이야기한다','대화를 피한다'],ans:2,fb:'나이에 맞게 존중하며, 쉬운 말로, 당사자에게 직접! 이해할 시간을 충분히 드리는 것도 중요해요.'},
 {id:'ET-12',cat:'et',type:'ox',q:'처음 만난 자리에서 장애의 원인을 꼬치꼬치 묻는 것은 실례가 될 수 있다.',ans:0,fb:'맞아요. 누구나 처음 만난 사람에게 개인사를 캐물으면 부담스럽죠. 관계가 쌓이고 상대가 편하게 이야기할 때 자연스럽게 들으면 됩니다.'},
+{id:'ET-13',cat:'et',type:'mc',q:'배리어프리 영화를 볼 때 가장 바람직한 태도는?',opts:['최대한 조용히만 있기','불편해 보이는 사람을 쳐다보기','서로의 관람 방식을 존중하기','먼저 나가기'],ans:2,fb:'누군가는 해설을 듣고, 누군가는 자막을 읽으며 봐요. 각자의 방식을 존중하면 모두가 편안한 극장이 됩니다.'},
 
 /* ── 💬 올바른 표현 (WD-01 ~ WD-12) ── */
 {id:'WD-01',cat:'wd',type:'mc',q:"'장애우'라는 말 대신 쓰는 올바른 표현은?",opts:['장애자','장애인','불편한 분','환자'],ans:1,fb:"'장애우(友)'는 상대를 친구로 규정해버리는 일방적인 말이라 당사자들이 원하지 않는 표현이에요. 법적 용어이기도 한 '장애인'이 올바른 표현입니다."},
@@ -422,7 +494,7 @@ const ALL_Q=[
 {id:'WD-09',cat:'wd',type:'ox',q:"'결정장애'처럼 장애를 부정적인 비유로 쓰는 유행어도 다시 생각해볼 표현이다.",ans:0,fb:"맞아요. '장애'를 부족함이나 결함의 비유로 쓰면, 장애를 부정적인 것으로 여기는 인식이 굳어져요. '결정을 잘 못 한다'고 말하면 충분해요."},
 {id:'WD-10',cat:'wd',type:'mc',q:"시각장애가 있는 분을 가리키는 올바른 표현은?",opts:['맹인','장님','시각장애인','앞 못 보는 사람'],ans:2,fb:"'맹인', '장님'은 오래된 낮춤 표현이에요. '시각장애인'이 올바른 표현입니다. 부르는 말이 바뀌면 대하는 태도도 바뀌어요."},
 {id:'WD-11',cat:'wd',type:'ox',q:"'장애인'과 비교할 때 '일반인'이라는 표현을 쓰는 것이 적절하다.",ans:1,fb:"'일반인'이라고 하면 장애인은 '일반적이지 않은 사람'이 돼버려요. '비장애인'이 올바른 표현이에요."},
-{id:'WD-12',cat:'wd',type:'mc',q:'뉴스나 글에서 장애 관련 표현을 쓸 때 가장 좋은 기준은?',opts:['재미있게 들리는 말','당사자들이 원하는 표현을 쓰는 것','짧은 말','유행하는 말'],ans:1,fb:'표현의 주인은 당사자예요. 당사자들이 어떤 말을 원하는지 귀 기울이는 것이 올바른 표현의 시작이에요.'},
+{id:'WD-12',cat:'wd',type:'mc',q:"'정신지체'라는 옛 표현은 지금 어떤 말로 바뀌었을까요?",opts:['지적장애','정신장애','학습부진','발달지연'],ans:0,fb:"2007년 법이 바뀌면서 '지적장애'로 바뀌었어요. 낮춰 부르던 말을 하나씩 바로잡아온 역사예요. 말이 바뀌면 존중도 자라납니다."},
 
 /* ── 🚌 일상 속 접근성 (AC-01 ~ AC-12) ── */
 {id:'AC-01',cat:'ac',type:'mc',q:'저상버스가 편리한 사람은 누구일까요?',opts:['휠체어 이용자만','휠체어 이용자, 유모차 끄는 부모, 어르신, 캐리어 든 여행자 모두','운전기사만','아무도 없다'],ans:1,fb:'턱이 없는 버스는 모두에게 편해요. 접근성은 소수를 위한 것이 아니라 결국 모두를 위한 디자인이에요.'},
@@ -437,11 +509,50 @@ const ALL_Q=[
 {id:'AC-10',cat:'ac',type:'ox',q:'지하철역 엘리베이터가 늘어난 것은 장애인 이동권 운동의 성과이기도 하다.',ans:0,fb:'맞아요. 당사자들이 오랫동안 목소리를 내온 덕분에 지금은 모두가 그 엘리베이터를 편하게 이용하고 있어요. 권리를 위한 움직임이 모두의 일상을 바꿨죠.'},
 {id:'AC-11',cat:'ac',type:'mc',q:'횡단보도의 음향신호기는 어떤 역할을 할까요?',opts:['음악을 틀어준다','신호가 바뀐 것을 소리로 알려준다','광고를 내보낸다','차를 멈추게 한다'],ans:1,fb:'버튼을 누르면 신호 상태를 소리로 알려줘서 시각장애인도 안전하게 길을 건널 수 있어요. 거리 곳곳의 접근성, 한번 찾아보세요!'},
 {id:'AC-12',cat:'ac',type:'ox',q:'높이 조절과 음성 안내가 되는 배리어프리 키오스크가 점점 늘어나고 있다.',ans:0,fb:'맞아요! 법과 인식이 바뀌면서 누구나 쓸 수 있는 키오스크가 늘고 있어요. 기술이 장벽이 아니라 다리가 되도록, 관심이 계속 필요해요.'},
+{id:'AC-13',cat:'ac',type:'mc',q:'장애인의 날은 언제일까요?',opts:['4월 20일','5월 5일','10월 9일','12월 25일'],ans:0,fb:'4월 20일! 모든 생명이 새로 시작되는 봄에 맞춰 정해졌어요. 장애인의 권리와 함께 사는 사회를 생각해보는 날이에요.'},
+{id:'AC-14',cat:'ac',type:'mc',q:"초성 퀴즈! 일상 속 배리어프리 'ㅈㅅㅂㅅ'는 무엇일까요? (힌트: 대중교통)",opts:['저상버스','전세버스','지상버스','좌석버스'],ans:0,fb:'저상버스! 계단 없이 문이 낮아서 휠체어도, 유모차도, 무릎이 아픈 어르신도 그대로 오를 수 있는 버스예요.'},
+{id:'AC-15',cat:'ac',type:'mc',q:"내 스마트폰에도 있는 접근성 기능이 '아닌' 것은?",opts:['화면 읽어주기(음성 안내)','글자 크게 보기','영상 실시간 자막','배터리 자동 충전'],ans:3,fb:"스마트폰 설정의 '접근성' 메뉴를 열어보세요. 화면 읽어주기, 확대, 실시간 자막까지. 매일 쓰는 폰 안에 이미 접근성 기능이 가득해요!"},
+{id:'AC-16',cat:'ac',type:'mc',q:'우리나라 등록 장애인은 인구 약 몇 명 중 1명일까요?',opts:['100명 중 1명','50명 중 1명','20명 중 1명','1,000명 중 1명'],ans:2,fb:'약 20명 중 1명, 263만 명이 넘어요. 우리 동네에도, 오늘 이 극장에도 함께 있는 가까운 이웃이에요.'},
+{id:'AC-17',cat:'ac',type:'ox',q:'장애의 원인은 대부분(약 80% 이상) 질병이나 사고 등 후천적인 것이다.',ans:0,fb:'맞아요. 장애는 특별한 누군가의 일이 아니라 누구에게나 일어날 수 있는 일이에요. 그래서 배리어프리는 결국 우리 모두를 위한 준비랍니다.'},
+{id:'AC-18',cat:'ac',type:'mc',q:"길에서 만나는 점자블록! 동그란 점이 모인 '점형 블록'의 뜻은?",opts:['멈추고 주의하세요','계속 직진하세요','뛰어가세요','장식용입니다'],ans:0,fb:"점형(●●●)은 '멈춤·주의', 길게 이어진 선형(≡)은 '이 방향으로 가세요'라는 뜻이에요. 오늘 집에 가는 길에 한번 찾아보세요!"},
 ];
-SOUND_Q.forEach(q=>ALL_Q.push(q));
+
+/* ══════════ 어린이 퀴즈 문항 (KD-01 ~ KD-18, 전부 OX) ══════════
+   유아(어린이집)~초등 저학년 대상. 어른이 읽어주고 아이가 ⭕❌를 누르는 방식.
+   ox의 ans: 0=맞다(⭕), 1=아니다(❌) */
+const KID_Q=[
+/* ── 🎬 영화 이야기 (라운드1) ── */
+{id:'KD-01',cat:'kbf',type:'ox',q:'배리어프리 영화는 눈이 잘 안 보이거나 귀가 잘 안 들리는 친구도 함께 볼 수 있는 영화예요.',ans:0,fb:'목소리로 장면을 설명해주고, 소리를 글자로 보여줘서 누구나 함께 즐길 수 있어요!'},
+{id:'KD-02',cat:'kbf',type:'ox',q:"영화 속 장면을 목소리로 설명해주는 것을 '화면해설'이라고 해요.",ans:0,fb:'눈으로 보지 않아도 귀로 영화를 볼 수 있게 도와주는 목소리예요.'},
+{id:'KD-03',cat:'kbf',type:'ox',q:'배리어프리 영화는 어른만 볼 수 있어요.',ans:1,fb:'어린이도 어른도, 누구나 함께 볼 수 있어요!'},
+{id:'KD-04',cat:'kbf',type:'ox',q:'자막은 소리를 글자로 보여줘서 귀가 잘 안 들리는 친구도 영화를 즐길 수 있게 해줘요.',ans:0,fb:'문 닫는 소리, 음악 소리까지 글자로 알려줘요.'},
+{id:'KD-05',cat:'kbf',type:'ox',q:'화면해설은 컴퓨터가 아니라 사람이 정성껏 목소리를 녹음해서 만들어요.',ans:0,fb:'작가님이 글을 쓰고 성우님이 목소리를 담아요. 많은 사람의 정성이 들어가요!'},
+{id:'KD-06',cat:'kbf',type:'ox',q:'영화관은 누구나 올 수 있는 곳이에요.',ans:0,fb:'보는 방법이 달라도, 같은 영화를 보고 같이 웃을 수 있어요.'},
+{id:'KD-07',cat:'kbf',type:'ox',q:'친구마다 영화 보는 방법이 달라도 괜찮아요.',ans:0,fb:'귀로 듣는 친구, 글자로 읽는 친구, 모두 같은 영화를 즐기는 거예요!'},
+{id:'KD-08',cat:'kbf',type:'ox',q:"오늘 이 영화관의 이름은 '씨네큐브'예요.",ans:0,fb:'딩동댕! 배리어프리 영화를 함께 보여주는 고마운 영화관이에요.'},
+/* ── 🤝 함께 사는 이야기 (라운드2) ── */
+{id:'KD-09',cat:'ket',type:'ox',q:'일하고 있는 안내견을 보면 바로 만져도 돼요.',ans:1,fb:'안내견은 지금 일하는 중이에요. 만지고 싶으면 꼭 주인에게 먼저 물어봐요.'},
+{id:'KD-10',cat:'ket',type:'ox',q:'안내견은 식당이나 영화관에 같이 들어갈 수 있어요.',ans:0,fb:'안내견은 어디든 함께 갈 수 있어요. 만나면 조용히 지나가 주세요!'},
+{id:'KD-11',cat:'ket',type:'ox',q:'길에 있는 노란 올록볼록한 블록 위에 물건을 올려놓아도 괜찮아요.',ans:1,fb:'노란 블록은 눈이 안 보이는 분들이 걷는 길이에요. 비워두는 게 도와주는 거예요!'},
+{id:'KD-12',cat:'ket',type:'ox',q:'휠체어 탄 친구를 도와주고 싶을 땐 먼저 "도와줄까?" 하고 물어봐요.',ans:0,fb:'물어보고 도와주는 게 제일 멋진 방법이에요!'},
+{id:'KD-13',cat:'ket',type:'ox',q:'귀가 잘 안 들리는 친구와 이야기할 땐 얼굴을 보고 또박또박 말해요.',ans:0,fb:'얼굴을 보고 말하면 입 모양을 볼 수 있어서 훨씬 잘 통해요.'},
+{id:'KD-14',cat:'ket',type:'ox',q:"손으로 이야기하는 '수어'도 진짜 언어예요.",ans:0,fb:'한국수어는 한국어처럼 어엿한 하나의 언어랍니다.'},
+{id:'KD-15',cat:'ket',type:'ox',q:'비탈길(경사로)은 휠체어만 다닐 수 있어요.',ans:1,fb:'유모차도, 자전거도, 다리 다친 사람도 모두 편하게 다녀요!'},
+{id:'KD-16',cat:'ket',type:'ox',q:'계단이 없는 낮은 버스는 휠체어도 유모차도 탈 수 있어요.',ans:0,fb:'저상버스라고 해요. 할머니 할아버지도 편하게 타실 수 있어요!'},
+{id:'KD-17',cat:'ket',type:'ox',q:'엘리베이터 버튼에 있는 올록볼록한 점은 그냥 장식이에요.',ans:1,fb:"'점자'라고 하는, 손끝으로 읽는 글자예요!"},
+{id:'KD-18',cat:'ket',type:'ox',q:'휠체어나 지팡이는 그 친구의 물건이니까 허락 없이 만지지 않아요.',ans:0,fb:'보조기구는 몸의 일부와 같아요. 소중히 대해주세요!'},
+];
+
+/* 어린이 소리 퀴즈 (2택) — clips 폴더 감지 시에만 자동 활성화 */
+const KID_SOUND_Q=[
+{id:'KSD-01',cat:'ksd',type:'mc',audio:'clips/homealone.mp3',q:'🔊 재생을 눌러 소리를 듣고, 어떤 영화인지 골라보세요!',opts:['나 홀로 집에','알라딘'],ans:0,fb:'딩동댕! 나 홀로 집에! 소리만 들어도 영화가 그려지죠?'},
+{id:'KSD-02',cat:'ksd',type:'mc',audio:'clips/aladdin.mp3',q:'🔊 재생을 눌러 목소리를 듣고, 어떤 영화인지 골라보세요!',opts:['알라딘','나 홀로 집에'],ans:0,fb:'딩동댕! 알라딘! 목소리 연기도 영화를 전하는 멋진 방법이에요.'},
+];
 
 /* ══════════ 상태 ══════════ */
-const ROUND_GROUPS=['movie','life']; // 라운드1=영화, 라운드2=장애이해
+const ROUND_GROUPS=['movie','life'];      // 어른: 라운드1=영화, 라운드2=장애이해
+const KID_ROUND_GROUPS=['kmovie','klife']; // 어린이: 라운드1=영화 이야기, 라운드2=함께 사는 이야기
+let gameMode='adult'; // 'adult' | 'kid'
 let curRound=0, score=0, answered=false;
 let curQ=null, cardQs=[];
 let pools={};
@@ -468,7 +579,7 @@ async function sendToSheet(rec){
   try{
     await fetch(SHEET_URL,{method:'POST',mode:'no-cors',
       headers:{'Content-Type':'application/x-www-form-urlencoded'},
-      body:new URLSearchParams({device:deviceName||'태블릿',date:rec.date,time:rec.time||'',score:rec.score,total:rec.total})});
+      body:new URLSearchParams({device:deviceName||'태블릿',date:rec.date,time:rec.time||'',score:rec.score,total:rec.total,learn:rec.learn||'',mode:rec.mode==='kid'?'어린이':'일반'})});
     return true;
   }catch(e){return false;}
 }
@@ -512,18 +623,26 @@ fitScreen();
 
 /* ══════════ 흐름 ══════════ */
 function startGame(){
-  curRound=0;score=0;
+  gameMode='adult';curRound=0;score=0;
   pools={movie:shuffle(ALL_Q.filter(q=>CATS[q.cat].group==='movie')),
          life: shuffle(ALL_Q.filter(q=>CATS[q.cat].group==='life'))};
   openCards();
 }
 
+function startKidGame(){
+  gameMode='kid';curRound=0;score=0;
+  pools={kmovie:shuffle(KID_Q.filter(q=>CATS[q.cat].group==='kmovie')),
+         klife: shuffle(KID_Q.filter(q=>CATS[q.cat].group==='klife'))};
+  openCards();
+}
+
 function openCards(){
   curRound++;
-  const g=ROUND_GROUPS[curRound-1];
+  const g=(gameMode==='kid'?KID_ROUND_GROUPS:ROUND_GROUPS)[curRound-1];
   document.getElementById('cd-round').textContent=`ROUND ${curRound} / 2`;
   document.getElementById('cd-cat-badge').textContent=GROUPS[g].label;
   document.querySelector('.cd-sub').textContent=GROUPS[g].title;
+  document.getElementById('cd-kid-hint').classList.toggle('show',gameMode==='kid');
   // 카드 4장에 서로 다른 문제를 미리 배정
   cardQs=pools[g].splice(0,4);
   const grid=document.getElementById('cd-grid');
@@ -567,10 +686,14 @@ function renderQ(){
 
   let html='';
   const badge={ox:'OX 퀴즈',mc:'네 개 중 하나!',cmp:'더 좋은 화면해설은?'};
+  if(gameMode==='kid'){
+    badge.mc='둘 중 하나!';
+    html+=`<div class="kid-hint">📖 어른이 문제를 읽어주세요</div>`;
+  }
   html+=`<div class="type-badge"><span>${badge[q.type]||'퀴즈'}</span></div>`;
   html+=`<div class="quiz-cat">${c.emoji} ${c.name}</div>`;
   html+=`<div class="quiz-q">${q.q}</div>`;
-  if(q.audio) html+=`<audio controls src="${q.audio}" style="width:100%"></audio>`;
+  if(q.audio) html+=`<audio controls preload="auto" src="${q.audio}" style="width:100%;height:44px;"></audio>`;
 
   if(q.type==='ox'){
     html+=`<div class="options-ox">
@@ -609,7 +732,42 @@ function pickAns(i){
   document.getElementById('feedback').classList.add('show');
   const btn=document.getElementById('next-btn');
   btn.style.display='block';
-  btn.textContent=curRound>=2?'참여 카드 받기 🎟️':'다음 카드 뽑기';
+  btn.textContent=curRound>=2
+    ?(gameMode==='kid'?'참여 티켓 받기 🎟️':'한 마디 남기고 티켓 받기 🎟️')
+    :'다음 카드 뽑기';
+}
+
+const LEARN_LABELS={new:'😲 처음 알게 됨',more:'🙂 더 잘 알게 됨',knew:'😎 이미 알고 있었음'};
+
+function nextRound(){
+  if(curRound>=2){
+    if(gameMode==='kid')finishGame(''); // 어린이는 평가 없이 바로 티켓
+    else showScreen('eval');
+  } else {
+    openCards();
+  }
+}
+
+async function finishGame(learn){
+  const rec={score,total:2,learn:learn||'',mode:gameMode,date:todayStr,time:new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})};
+  records.push(rec);
+  await store.set('bf-records',JSON.stringify(records));
+  queueAndSend(rec);
+  const todayCount=records.filter(r=>r.date===todayStr).length;
+  const isKid=gameMode==='kid';
+  const g=(isKid?KID_GRADES:GRADES)[score]||(isKid?KID_GRADES:GRADES)[0];
+  document.getElementById('card-score').textContent=score;
+  document.getElementById('card-total').textContent=2;
+  document.getElementById('card-date').textContent=todayStr;
+  document.getElementById('card-ticket-no').textContent=isKid
+    ?`🧒 오늘의 ${todayCount}번째 꼬마 관객`
+    :`🎬 오늘의 ${todayCount}번째 관객`;
+  document.getElementById('card-grade').textContent=g.title;
+  document.getElementById('card-grade-sub').textContent=g.sub;
+  const fl=isKid?KID_FORTUNES:FORTUNES;
+  document.getElementById('card-fortune').textContent=fl[Math.floor(Math.random()*fl.length)];
+  showScreen('card');
+  startAutoHome();
 }
 
 /* 관람 등급 (점수별 칭호) */
@@ -618,6 +776,24 @@ const GRADES={
   1:{title:'따뜻한 관객',sub:'한 문제 정답! 좋은 시선을 가지셨네요'},
   0:{title:'설레는 첫 관객',sub:'예고편 감상 완료! 본편은 극장에서 만나요'},
 };
+
+/* 어린이용 관람 등급 */
+const KID_GRADES={
+  2:{title:'꼬마 영화 박사 🏆',sub:'두 문제 모두 정답! 정말 대단해요'},
+  1:{title:'따뜻한 꼬마 관객 🌟',sub:'한 문제 정답! 마음이 참 예뻐요'},
+  0:{title:'씩씩한 첫 관객 🎈',sub:'도전한 것만으로 멋져요! 영화 재밌게 봐요'},
+};
+
+/* 어린이 참여 카드에 랜덤으로 찍히는 문구 */
+const KID_FORTUNES=[
+  '"오늘 배운 것, 친구에게도 알려주세요"',
+  '"함께 보는 영화가 제일 재밌어요"',
+  '"안내견을 만나면 조용히 지나가기, 약속!"',
+  '"노란 블록은 비워두기, 약속!"',
+  '"다르게 봐도 우리는 같은 영화를 봐요"',
+  '"도와줄까? 한마디가 제일 멋져요"',
+  '"오늘도 씩씩하게 도전한 우리 친구, 최고!"',
+];
 
 /* 참여 카드에 랜덤으로 찍히는 문구 (매월 교체 가능) */
 const FORTUNES=[
@@ -637,29 +813,6 @@ const FORTUNES=[
   '"천천히 봐도, 다르게 봐도, 영화는 영화"',
   '"다음 상영에서 또 만나요"',
 ];
-
-async function nextRound(){
-  if(curRound>=2){
-    // 기록 저장 후 참여 티켓 화면
-    const rec={score,total:2,date:todayStr,time:new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})};
-    records.push(rec);
-    await store.set('bf-records',JSON.stringify(records));
-    queueAndSend(rec);
-    const todayCount=records.filter(r=>r.date===todayStr).length;
-    const g=GRADES[score]||GRADES[0];
-    document.getElementById('card-score').textContent=score;
-    document.getElementById('card-total').textContent=2;
-    document.getElementById('card-date').textContent=todayStr;
-    document.getElementById('card-ticket-no').textContent=`🎬 오늘의 ${todayCount}번째 관객`;
-    document.getElementById('card-grade').textContent=g.title;
-    document.getElementById('card-grade-sub').textContent=g.sub;
-    document.getElementById('card-fortune').textContent=FORTUNES[Math.floor(Math.random()*FORTUNES.length)];
-    showScreen('card');
-    startAutoHome();
-  } else {
-    openCards();
-  }
-}
 
 /* 참여 카드 화면에서 30초 후 자동으로 처음 화면 복귀 (부스용) */
 function startAutoHome(){
@@ -688,11 +841,22 @@ function checkPw(){
   } else document.getElementById('modal-err').classList.add('show');
 }
 function renderAdmin(){
-  document.getElementById('st-total').textContent=records.length;
+  const kidCnt=records.filter(r=>r.mode==='kid').length;
+  document.getElementById('st-total').innerHTML=kidCnt
+    ?`${records.length}<span style="font-size:12px;color:var(--mid);font-family:'Noto Sans KR',sans-serif;"> 🧒${kidCnt}</span>`
+    :records.length;
   if(records.length){
     const pct=Math.round(records.reduce((s,r)=>s+r.score/r.total,0)/records.length*100);
     document.getElementById('st-avg').textContent=pct+'%';
-  } else document.getElementById('st-avg').textContent='-';
+    const answered=records.filter(r=>r.learn);
+    if(answered.length){
+      const grew=answered.filter(r=>r.learn==='new'||r.learn==='more').length;
+      document.getElementById('st-learn').textContent=Math.round(grew/answered.length*100)+'%';
+    } else document.getElementById('st-learn').textContent='-';
+  } else {
+    document.getElementById('st-avg').textContent='-';
+    document.getElementById('st-learn').textContent='-';
+  }
   // 구글시트 연동 상태
   const ss=document.getElementById('sheet-status');
   if(SHEET_URL){
@@ -707,15 +871,15 @@ function renderAdmin(){
   if(!records.length){list.innerHTML='<div class="empty-msg">아직 참여 기록이 없어요.</div>';return;}
   list.innerHTML=[...records].reverse().map((r,i)=>`
     <div class="comment-item">
-      <div class="c-name">참여 ${records.length-i} · ${r.score}/${r.total} · ${r.date} ${r.time||''}</div>
+      <div class="c-name">${r.mode==='kid'?'🧒 ':''}참여 ${records.length-i} · ${r.score}/${r.total} · ${r.date} ${r.time||''}${r.learn?' · '+LEARN_LABELS[r.learn]:''}</div>
     </div>`).join('');
 }
 /* 참여 기록 CSV 다운로드 (엑셀에서 바로 열림) */
 function downloadCSV(){
   if(!records.length){alert('다운로드할 기록이 없어요.');return;}
-  let csv='순번,날짜,시간,정답 수,전체 문항,정답률(%)\n';
+  let csv='순번,구분,날짜,시간,정답 수,전체 문항,정답률(%),활동 평가\n';
   records.forEach((r,i)=>{
-    csv+=`${i+1},${r.date},${r.time||''},${r.score},${r.total},${Math.round(r.score/r.total*100)}\n`;
+    csv+=`${i+1},${r.mode==='kid'?'어린이':'일반'},${r.date},${r.time||''},${r.score},${r.total},${Math.round(r.score/r.total*100)},${LEARN_LABELS[r.learn]||''}\n`;
   });
   // BOM을 붙여야 엑셀에서 한글이 깨지지 않음
   const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
