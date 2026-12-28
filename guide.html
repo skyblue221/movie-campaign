@@ -21,15 +21,18 @@ const 안내 = {
   활동주소: "https://ssun-cloud.github.io/movie-campaign/",            // 퀴즈 페이지 주소
   활동버튼: "퀴즈 풀러 가기",
 
-  // 상영 일정: 한 편에 한 묶음. 없으면 [ ] 안을 비워 두세요.
-  // 쓰는 법 → { 날짜: "0월 0일 (요일) 오후 0시", 영화: "영화 제목", 장소: "씨네큐브" },
+  // 상영 일정: 한 편에 한 줄. 상영일이 지나면 다음 날 저절로 사라져요.
+  // 상영일은 꼭 "2027-01-19"처럼 적어 주세요.
   상영일정: [
+    { 상영일: "2027-01-19", 날짜: "1월 19일 (화) 오후 3시", 영화: "우리들의 교복시절", 장소: "씨네큐브 1관", 안내: "무료 상영, 전체관람가" },
+    { 상영일: "2027-02-16", 날짜: "2월 16일 (화) 오후 3시", 영화: "넘버원", 장소: "", 안내: "상영 예정" },
   ],
 
   // 신청·문의
-  신청주소: "",            // 신청서(구글 폼 등) 주소
-  문의전화: "",            // 예: "02-000-0000"
-  소감주소: "",            // 관람 소감 설문 주소
+  신청주소: "https://m.site.naver.com/2dXR3",   // 포토카드 QR과 같은 주소
+  신청버튼: "무료 관람 신청·소감·오시는 길",
+  문의전화: "02-6395-7051",
+  소감주소: "",            // 소감 설문이 따로 있을 때만
 };
 </script>
 
@@ -160,13 +163,16 @@ function link(id,url,text){ if(!url) return; const a=$(id); a.href=url; if(text)
 $('act-title').textContent=안내.활동제목;
 $('act-desc').textContent=안내.활동설명;
 link('act-link',안내.활동주소,안내.활동버튼);
-link('apply',안내.신청주소);
+link('apply',안내.신청주소,안내.신청버튼);
 link('review',안내.소감주소);
 if(안내.문의전화) link('tel','tel:'+안내.문의전화.replace(/[^0-9+]/g,''),'전화 문의 '+안내.문의전화);
-if(안내.상영일정.length){
-  안내.상영일정.forEach(f=>{
+const d=new Date(), 오늘=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+const 남은상영=안내.상영일정.filter(f=>!f.상영일||f.상영일>=오늘);
+if(남은상영.length){
+  남은상영.forEach(f=>{
     const li=document.createElement('li'), t=document.createElement('strong');
-    t.textContent=f.영화; li.append(t,[f.날짜,f.장소].filter(Boolean).join(', ')); $('films').append(li);
+    t.textContent=f.영화; li.append(t,[f.날짜,f.장소].filter(Boolean).join(', '));
+    if(f.안내) li.append(document.createElement('br'),f.안내); $('films').append(li);
   });
   $('films').hidden=false; $('no-films').hidden=true;
 }
